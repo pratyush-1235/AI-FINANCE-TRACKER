@@ -1,58 +1,68 @@
-<div align="center">
-  <br />
-    <img src="https://i.postimg.cc/tJsYLQcP/test1.jpg" alt="Project Banner">
-  <br />
+# Finan Smart — AI Finance Tracker
 
-  <div>
-    <img src="https://img.shields.io/badge/-TypeScript-black?style=for-the-badge&logoColor=white&logo=typescript&color=3178C6" alt="typescript" />
-    <img src="https://img.shields.io/badge/-Next_JS-black?style=for-the-badge&logoColor=white&logo=nextdotjs&color=000000" alt="nextdotjs" />
-    <img src="https://img.shields.io/badge/-Tailwind_CSS-black?style=for-the-badge&logoColor=white&logo=tailwindcss&color=06B6D4" alt="tailwindcss" />
-  </div>
+A Next.js application for organizing personal budgets, expenses, and income streams, with an AI-generated budgeting summary.
 
-  <h3 align="center">Finan Smart</h3>
-  <p align="center">Developed by <b>Pratyush Paradarshi Patra</b></p>
-</div>
+## Current capabilities
 
-## 📋 Table of Contents
+- Clerk-based sign-in and sign-up flows.
+- Dashboard views for budgets, expenses, and income sources.
+- PostgreSQL persistence through Neon and Drizzle ORM.
+- Charts and summary cards for financial activity.
+- Optional AI-generated budgeting guidance through an OpenAI server endpoint.
 
-1. 🤖 [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🕸️ [Assets & Code](#snippets)
+## Technology
 
-## 🤖 Introduction
+- Next.js 14, React 18, JavaScript
+- Clerk authentication
+- Neon Serverless PostgreSQL
+- Drizzle ORM and Drizzle Kit
+- Tailwind CSS and Radix UI components
+- OpenAI API (server-side route)
 
-Built with the latest Next.js and TypeScript, **Finan Smart** is an advanced AI financial advice tool. It allows users to input their income, expenses, and budgets, and receive personalized financial advice based on their financial data. This project demonstrates AI-driven insights and financial management within a Next.js application.
+## Repository layout
 
-## ⚙️ Tech Stack
+The application source is in `ai-finance-tracking-main/`.
 
-- Next.js
-- TypeScript
-- OpenAI API
-- Tailwind CSS
+## Local setup
 
-## 🔋 Features
-
-👉 **Income and Expense Input**: Users can input their income and expenses.  
-👉 **Budget Management**: Enables effective financial tracking.  
-👉 **AI-Powered Advice**: Uses OpenAI's GPT-4 model to provide personalized financial insights.  
-👉 **Responsive Design**: Optimized for all devices.  
-
-## 🤸 Quick Start
-
-### Prerequisites
-
-Ensure you have the following installed:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
-
-### Installation
-
-Clone the repository:
+Requirements: Node.js 18+ and npm.
 
 ```bash
-git clone https://github.com/mendsalbert/ai-finance-tracking.git
-cd ai-finance-tracking
+git clone https://github.com/pratyush-1235/AI-FINANCE-TRACKER.git
+cd AI-FINANCE-TRACKER/ai-finance-tracking-main
+npm install
+```
+
+Create a local `.env` file from the template:
+
+```bash
+cp .env.example .env
+```
+
+Set the following values in `.env`:
+
+- `DATABASE_URL` — your own Neon/PostgreSQL connection string.
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` — Clerk publishable key.
+- `CLERK_SECRET_KEY` — Clerk secret key.
+- `OPENAI_API_KEY` — optional server-side key for the financial-advice endpoint.
+
+Never commit `.env` or paste real credentials into source files. The Drizzle configuration and database client read `DATABASE_URL` from the environment. OpenAI requests are made by the server route at `/api/financial-advice`; the key must not use a `NEXT_PUBLIC_` prefix.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Important security and production notes
+
+- Use your own database and rotate any credential that may have been exposed in earlier commits.
+- Some existing dashboard components still import the database client directly from client-side modules. Before production use, move all database reads and writes behind authenticated server actions or API routes and enforce per-user authorization on every query.
+- Review Clerk route protection, database ownership constraints, and error handling before deploying with real financial data.
+- AI-generated text is general budgeting information, not professional financial advice.
+
+## License
+
+No explicit license file is currently included. All rights remain with the repository owner unless a license is added.

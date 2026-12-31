@@ -1,58 +1,42 @@
-<div align="center">
-  <br />
-    <img src="https://i.postimg.cc/tJsYLQcP/test1.jpg" alt="Project Banner">
-  <br />
+# Finan Smart — AI Finance Tracker
 
-  <div>
-    <img src="https://img.shields.io/badge/-TypeScript-black?style=for-the-badge&logoColor=white&logo=typescript&color=3178C6" alt="typescript" />
-    <img src="https://img.shields.io/badge/-Next_JS-black?style=for-the-badge&logoColor=white&logo=nextdotjs&color=000000" alt="nextdotjs" />
-    <img src="https://img.shields.io/badge/-Tailwind_CSS-black?style=for-the-badge&logoColor=white&logo=tailwindcss&color=06B6D4" alt="tailwindcss" />
-  </div>
+This folder contains the Next.js application for the Finan Smart personal finance tracker.
 
-  <h3 align="center">Finan Smart</h3>
-  <p align="center">Developed by <b>Pratyush Paradarshi Patra</b></p>
-</div>
+## Features
 
-## 📋 Table of Contents
+- Clerk authentication.
+- Budget, expense, and income tracking screens.
+- PostgreSQL persistence through Neon and Drizzle ORM.
+- Dashboard summaries and charts.
+- Optional AI-generated budgeting guidance through a server-side OpenAI endpoint.
 
-1. 🤖 [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🕸️ [Assets & Code](#snippets)
+## Stack
 
-## 🤖 Introduction
+Next.js 14, React 18, JavaScript, Clerk, Neon PostgreSQL, Drizzle ORM, Tailwind CSS, Radix UI, and OpenAI.
 
-Built with the latest Next.js and TypeScript, **Finan Smart** is an advanced AI financial advice tool. It allows users to input their income, expenses, and budgets, and receive personalized financial advice based on their financial data. This project demonstrates AI-driven insights and financial management within a Next.js application.
+## Setup
 
-## ⚙️ Tech Stack
-
-- Next.js
-- TypeScript
-- OpenAI API
-- Tailwind CSS
-
-## 🔋 Features
-
-👉 **Income and Expense Input**: Users can input their income and expenses.  
-👉 **Budget Management**: Enables effective financial tracking.  
-👉 **AI-Powered Advice**: Uses OpenAI's GPT-4 model to provide personalized financial insights.  
-👉 **Responsive Design**: Optimized for all devices.  
-
-## 🤸 Quick Start
-
-### Prerequisites
-
-Ensure you have the following installed:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
-
-### Installation
-
-Clone the repository:
+Run these commands from this directory:
 
 ```bash
-git clone https://github.com/mendsalbert/ai-finance-tracking.git
-cd ai-finance-tracking
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Configure your own credentials in `.env`:
+
+- `DATABASE_URL`
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+- `CLERK_SECRET_KEY`
+- `OPENAI_API_KEY` (optional; used only by the server-side advice route)
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Security note
+
+Do not commit real credentials. Rotate the previously exposed PostgreSQL password before using the project. Database access is currently imported by some client-side dashboard modules; move those operations behind authenticated server actions or API routes and enforce per-user access checks before using real financial data.
+
+## Limitations
+
+This is a learning project. AI output is general information and is not professional financial advice.
